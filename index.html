@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Matéria e Energia</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --success-color: #27ae60;
+            --error-color: #c0392b;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .question-card {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .question-text {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .option:hover {
+            background-color: #f9f9f9;
+            border-color: var(--secondary-color);
+        }
+
+        .option.correct {
+            background-color: #d4edda !important;
+            border-color: var(--success-color) !important;
+            color: #155724;
+        }
+
+        .option.wrong {
+            background-color: #f8d7da !important;
+            border-color: var(--error-color) !important;
+            color: #721c24;
+        }
+
+        .justification {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-left: 5px solid var(--primary-color);
+            display: none;
+            font-style: italic;
+        }
+
+        .illustration {
+            max-width: 100%;
+            height: auto;
+            margin: 15px 0;
+            border-radius: 4px;
+            display: block;
+        }
+
+        #share-section {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px dashed #ccc;
+        }
+
+        #qrcode {
+            margin: 20px auto;
+            display: inline-block;
+        }
+
+        .btn-reset {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-reset:hover {
+            background-color: var(--secondary-color);
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .container { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Matéria e Energia</h1>
+        <p>Banco de Questões de Química - UNO</p>
+    </header>
+
+    <div id="quiz">
+        <!-- Questão 1 -->
+        <div class="question-card" id="q1">
+            <div class="question-text">1. (Unifor-CE) Um material que pode ser considerado substância pura é:</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(1, 'a')">a) o petróleo</div>
+                <div class="option" onclick="checkAnswer(1, 'b')">b) o querosene</div>
+                <div class="option" onclick="checkAnswer(1, 'c')">c) a água do mar</div>
+                <div class="option" onclick="checkAnswer(1, 'd')">d) o carbono diamante</div>
+                <div class="option" onclick="checkAnswer(1, 'e')">e) o ar atmosférico</div>
+            </div>
+            <div class="justification" id="j1">
+                <strong>Gabarito: D</strong><br>
+                O carbono diamante é uma substância simples (formada apenas por átomos de carbono), enquanto as outras opções são misturas complexas.
+            </div>
+        </div>
+
+        <!-- Questão 2 -->
+        <div class="question-card" id="q2">
+            <div class="question-text">2. (Unifor-CE) Uma amostra de material apresenta: temperatura de ebulição constante; composição química constante; formada por moléculas idênticas entre si; formada por dois elementos químicos diferentes. Logo, tal material é:</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(2, 'a')">a) mistura homogênea, monofásica</div>
+                <div class="option" onclick="checkAnswer(2, 'b')">b) substância pura, simples</div>
+                <div class="option" onclick="checkAnswer(2, 'c')">c) mistura heterogênea, bifásica</div>
+                <div class="option" onclick="checkAnswer(2, 'd')">d) substância pura, composta</div>
+                <div class="option" onclick="checkAnswer(2, 'e')">e) mistura heterogênea, trifásica</div>
+            </div>
+            <div class="justification" id="j2">
+                <strong>Gabarito: D</strong><br>
+                Substâncias puras têm constantes físicas definidas. Por ser formada por dois elementos, ela é classificada como composta.
+            </div>
+        </div>
+
+        <!-- Questão 3 -->
+        <div class="question-card" id="q3">
+            <div class="question-text">3. (UEMS) Aço, gás ozônio e gás carbônico são respectivamente exemplos de:</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(3, 'a')">a) Mistura, substância simples e substância composta</div>
+                <div class="option" onclick="checkAnswer(3, 'b')">b) Mistura, substância composta e substância composta</div>
+                <div class="option" onclick="checkAnswer(3, 'c')">c) Substância simples, substância simples e substância composta</div>
+                <div class="option" onclick="checkAnswer(3, 'd')">d) Substância composta, mistura e substância simples</div>
+                <div class="option" onclick="checkAnswer(3, 'e')">e) Mistura, substância simples e mistura</div>
+            </div>
+            <div class="justification" id="j3">
+                <strong>Gabarito: A</strong><br>
+                Aço é uma liga metálica (mistura), ozônio (O₃) é substância simples e gás carbônico (CO₂) é substância composta.
+            </div>
+        </div>
+
+        <!-- Questão 4 -->
+        <div class="question-card" id="q4">
+            <div class="question-text">4. (UEMS) Das afirmativas a seguir, marque a verdadeira:</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(4, 'a')">a) Ter constantes físicas definidas é característica de substância pura.</div>
+                <div class="option" onclick="checkAnswer(4, 'b')">b) Adoçar uma xícara de café é um fenômeno químico.</div>
+                <div class="option" onclick="checkAnswer(4, 'c')">c) Obter água e oxigênio a partir de água oxigenada é um fenômeno físico.</div>
+                <div class="option" onclick="checkAnswer(4, 'd')">d) Água e álcool compõem um sistema bifásico.</div>
+                <div class="option" onclick="checkAnswer(4, 'e')">e) Solução de NaCl pode ser separada por filtração simples.</div>
+            </div>
+            <div class="justification" id="j4">
+                <strong>Gabarito: A</strong><br>
+                Substâncias puras possuem pontos de fusão e ebulição constantes, densidade e outras propriedades físicas bem definidas.
+            </div>
+        </div>
+
+        <!-- Questão 5 -->
+        <div class="question-card" id="q5">
+            <div class="question-text">5. (Mackenzie-SP) Dentre as substâncias abaixo mencionadas, a única que é uma mistura é:</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(5, 'a')">a) o nitrato de prata</div>
+                <div class="option" onclick="checkAnswer(5, 'b')">b) o ar atmosférico</div>
+                <div class="option" onclick="checkAnswer(5, 'c')">c) a glicose</div>
+                <div class="option" onclick="checkAnswer(5, 'd')">d) o iodo sólido</div>
+                <div class="option" onclick="checkAnswer(5, 'e')">e) o cloreto de sódio</div>
+            </div>
+            <div class="justification" id="j5">
+                <strong>Gabarito: B</strong><br>
+                O ar atmosférico é uma mistura homogênea de diversos gases (principalmente N₂ e O₂).
+            </div>
+        </div>
+
+        <!-- Questão 6 -->
+        <div class="question-card" id="q6">
+            <div class="question-text">6. (U. Alfenas-MG) Assinale a alternativa que contém apenas substâncias simples:</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(6, 'a')">a) Fósforo branco, enxofre rômbico e ozônio</div>
+                <div class="option" onclick="checkAnswer(6, 'b')">b) Diamante, amônia e hidrogênio</div>
+                <div class="option" onclick="checkAnswer(6, 'c')">c) Mármore, granito e quartzo</div>
+                <div class="option" onclick="checkAnswer(6, 'd')">d) Água, amônia e metano</div>
+                <div class="option" onclick="checkAnswer(6, 'e')">e) Cloro, hélio e gás carbônico</div>
+            </div>
+            <div class="justification" id="j6">
+                <strong>Gabarito: A</strong><br>
+                Fósforo branco (P₄), enxofre rômbico (S₈) e ozônio (O₃) são todos formados por um único elemento químico.
+            </div>
+        </div>
+
+        <!-- Questão 10 -->
+        <div class="question-card" id="q10">
+            <div class="question-text">10. (PUC-RS) Relacione as colunas:<br>1. elemento químico | 2. substância simples | 3. substância composta | 4. mistura homogênea | 5. mistura heterogênea<br>( ) fluoreto de sódio | ( ) gás oxigênio | ( ) água do mar filtrada | ( ) limonada com gelo</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(10, 'a')">a) 3 – 2 – 4 – 5</div>
+                <div class="option" onclick="checkAnswer(10, 'b')">b) 3 – 2 – 5 – 4</div>
+                <div class="option" onclick="checkAnswer(10, 'c')">c) 2 – 1 – 4 – 5</div>
+                <div class="option" onclick="checkAnswer(10, 'd')">d) 2 – 3 – 5 – 4</div>
+                <div class="option" onclick="checkAnswer(10, 'e')">e) 1 – 2 – 3 – 4</div>
+            </div>
+            <div class="justification" id="j10">
+                <strong>Gabarito: A</strong><br>
+                Fluoreto de sódio (NaF) é composto (3); Gás oxigênio (O₂) é simples (2); Água do mar filtrada é mistura homogênea (4); Limonada com gelo é mistura heterogênea (5).
+            </div>
+        </div>
+
+        <!-- Questão 14 -->
+        <div class="question-card" id="q14">
+            <div class="question-text">14. (FEI-SP) Quando uma substância composta sofre um fenômeno físico, podemos afirmar que:</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(14, 'a')">a) suas moléculas se alteram</div>
+                <div class="option" onclick="checkAnswer(14, 'b')">b) seus átomos se alteram</div>
+                <div class="option" onclick="checkAnswer(14, 'c')">c) a substância se transformará em outra mais simples</div>
+                <div class="option" onclick="checkAnswer(14, 'd')">d) a transformação poderá ser repetida com a mesma substância</div>
+                <div class="option" onclick="checkAnswer(14, 'e')">e) a substância se transformará em outra substância composta</div>
+            </div>
+            <div class="justification" id="j14">
+                <strong>Gabarito: D</strong><br>
+                Fenômenos físicos não alteram a identidade química da matéria, sendo geralmente reversíveis.
+            </div>
+        </div>
+
+        <!-- Questão 18 -->
+        <div class="question-card" id="q18">
+            <div class="question-text">18. (U. Católica-DF) Sobre o gráfico de aquecimento de uma substância pura, julgue as afirmativas:</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(18, 'vfvff')">a) V - F - V - F - F</div>
+                <div class="option" onclick="checkAnswer(18, 'vvfff')">b) V - V - F - F - F</div>
+                <div class="option" onclick="checkAnswer(18, 'ffvvv')">c) F - F - V - V - V</div>
+                <div class="option" onclick="checkAnswer(18, 'vvvff')">d) V - V - V - F - F</div>
+            </div>
+            <div class="justification" id="j18">
+                <strong>Gabarito: A (V-F-V-F-F)</strong><br>
+                Em substâncias puras, os patamares de temperatura constante representam as mudanças de estado (fusão e ebulição).
+            </div>
+        </div>
+
+        <!-- Questão 19 -->
+        <div class="question-card" id="q19">
+            <div class="question-text">19. (FUVEST-SP) A 25 °C, 3,00 g de iodo, 70 cm³ de água e 50 cm³ de CCl₄ são colocados em um funil de separação. Qual esquema representa a situação final?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(19, 'a')">a) Esquema A</div>
+                <div class="option" onclick="checkAnswer(19, 'b')">b) Esquema B</div>
+                <div class="option" onclick="checkAnswer(19, 'c')">c) Esquema C</div>
+                <div class="option" onclick="checkAnswer(19, 'd')">d) Esquema D</div>
+                <div class="option" onclick="checkAnswer(19, 'e')">e) Esquema E</div>
+            </div>
+            <div class="justification" id="j19">
+                <strong>Gabarito: B</strong><br>
+                O iodo é mais solúvel no CCl₄ (solvente apolar) do que na água. Como o CCl₄ é mais denso que a água, ele ficará na fase inferior.
+            </div>
+        </div>
+
+        <!-- Questão 24 -->
+        <div class="question-card" id="q24">
+            <div class="question-text">24. (U.F. Juiz de Fora-MG) À temperatura ambiente (25ºC), com base nos dados de P.F. e P.E., podemos afirmar que:</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(24, 'a')">a) somente duas substâncias são líquidas</div>
+                <div class="option" onclick="checkAnswer(24, 'b')">b) somente três substâncias são líquidas</div>
+                <div class="option" onclick="checkAnswer(24, 'c')">c) somente duas substâncias são sólidas</div>
+                <div class="option" onclick="checkAnswer(24, 'd')">d) somente uma substância é sólida</div>
+            </div>
+            <div class="justification" id="j24">
+                <strong>Gabarito: A</strong><br>
+                Analisando os pontos de fusão e ebulição, Br₂ e CS₂ são líquidos a 25ºC, pois 25ºC está entre seus respectivos P.F. e P.E.
+            </div>
+        </div>
+
+        <!-- Questão 25 -->
+        <div class="question-card" id="q25">
+            <div class="question-text">25. (UFR-RJ) Em qual etapa do gráfico de aquecimento de uma liga metálica encontramos substâncias nos estados líquido e gasoso?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(25, 'a')">a) I a II, II a III, III a IV</div>
+                <div class="option" onclick="checkAnswer(25, 'b')">b) III a IV, IV a V, V a VI</div>
+                <div class="option" onclick="checkAnswer(25, 'c')">c) I a II, III a IV, V a VI</div>
+                <div class="option" onclick="checkAnswer(25, 'd')">d) II a III, III a IV, IV a V</div>
+                <div class="option" onclick="checkAnswer(25, 'e')">e) I a II, II a III, V a VI</div>
+            </div>
+            <div class="justification" id="j25">
+                <strong>Gabarito: B</strong><br>
+                O estado líquido e gasoso coexistem durante o processo de ebulição (patamar superior do gráfico).
+            </div>
+        </div>
+
+        <!-- Questão 38 -->
+        <div class="question-card" id="q38">
+            <div class="question-text">38. (U.F. Juiz de Fora-MG) Qual método você usaria para separar a fase aquosa da gasolina?</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(38, 'decantacao')">a) Decantação</div>
+                <div class="option" onclick="checkAnswer(38, 'filtracao')">b) Filtração</div>
+                <div class="option" onclick="checkAnswer(38, 'destilacao')">c) Destilação</div>
+                <div class="option" onclick="checkAnswer(38, 'sublimacao')">d) Sublimação</div>
+            </div>
+            <div class="justification" id="j38">
+                <strong>Gabarito: Decantação</strong><br>
+                Como a gasolina e a água são imiscíveis e possuem densidades diferentes, a decantação (usando um funil de separação) é o método ideal.
+            </div>
+        </div>
+
+        <!-- Questão 42 -->
+        <div class="question-card" id="q42">
+            <div class="question-text">42. (UFRS) Um sistema heterogêneo bifásico formado por três líquidos A, B e C. A e B são miscíveis, C é imiscível com a mistura A+B. Métodos adequados:</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(42, 'a')">a) centrifugação e decantação</div>
+                <div class="option" onclick="checkAnswer(42, 'b')">b) decantação e fusão fracionária</div>
+                <div class="option" onclick="checkAnswer(42, 'c')">c) filtração e centrifugação</div>
+                <div class="option" onclick="checkAnswer(42, 'd')">d) filtração e destilação fracionada</div>
+                <div class="option" onclick="checkAnswer(42, 'e')">e) decantação e destilação fracionada</div>
+            </div>
+            <div class="justification" id="j42">
+                <strong>Gabarito: E</strong><br>
+                Primeiro usa-se a decantação para separar o líquido imiscível (C) da mistura (A+B), e depois a destilação fracionada para separar A de B.
+            </div>
+        </div>
+
+    </div>
+
+    <button class="btn-reset" onclick="resetQuiz()">Reiniciar Quiz</button>
+
+    <div id="share-section">
+        <h3>Compartilhe este Quiz</h3>
+        <div id="qrcode"></div>
+        <p>Escaneie o QR Code para acessar o quiz no seu celular!</p>
+    </div>
+</div>
+
+<script>
+    const answers = {
+        1: 'd', 2: 'd', 3: 'a', 4: 'a', 5: 'b', 6: 'a', 10: 'a', 14: 'd', 18: 'vfvff', 19: 'b', 24: 'a', 25: 'b', 38: 'decantacao', 42: 'e'
+    };
+
+    function checkAnswer(qId, selected) {
+        const card = document.getElementById('q' + qId);
+        const options = card.querySelectorAll('.option');
+        const justification = document.getElementById('j' + qId);
+        const correctAnswer = answers[qId];
+
+        options.forEach(opt => {
+            opt.style.pointerEvents = 'none';
+            const text = opt.innerText.toLowerCase();
+            if (text.startsWith(correctAnswer) || (qId === 38 && text.includes(correctAnswer)) || (qId === 18 && selected === correctAnswer)) {
+                opt.classList.add('correct');
+            } else if (selected !== correctAnswer && (text.startsWith(selected) || (qId === 38 && text.includes(selected)) || (qId === 18 && selected !== correctAnswer))) {
+                // Simplificação para o caso especial da 18 e 38
+                if (qId === 18 || qId === 38) {
+                    if (opt.innerText.toLowerCase().includes(selected)) opt.classList.add('wrong');
+                } else {
+                    opt.classList.add('wrong');
+                }
+            }
+        });
+
+        justification.style.display = 'block';
+    }
+
+    function resetQuiz() {
+        const options = document.querySelectorAll('.option');
+        options.forEach(opt => {
+            opt.classList.remove('correct', 'wrong');
+            opt.style.pointerEvents = 'auto';
+        });
+        const justifications = document.querySelectorAll('.justification');
+        justjustifications.forEach(j => j.style.display = 'none');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Gerar QR Code
+    window.onload = function() {
+        const qr = qrcode(0, 'M');
+        qr.addData(window.location.href);
+        qr.make();
+        document.getElementById('qrcode').innerHTML = qr.createImgTag(5);
+    };
+</script>
+
+</body>
+</html>
